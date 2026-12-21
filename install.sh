@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Installation script for Keep Kerberos Alive
-# Version 1.0.0
+# Version 1.0.1
 # MIT License
 # Copyright (c) 2026 Ladislav Bartos
 
@@ -41,10 +41,12 @@ info "Installed environment to $KKA_ENV"
 
 # set up sourcing in .bashrc
 if grep -qF "$MARKER" "$BASHRC" 2>/dev/null; then
+    # remove a stray "\n" line written by older versions of this installer
+    sed -i --follow-symlinks '/^\\n$/d' "$BASHRC"
     info ".bashrc already sources the keep_kerberos_alive environment; skipping."
 else
     {
-        echo "\n"
+        echo ""
         echo "$MARKER"
         echo "# Set up by the keep_kerberos_alive installer; sources the kka functions."
         echo "[ -f \"\$HOME/keep_kerberos_alive/env.sh\" ] && source \"\$HOME/keep_kerberos_alive/env.sh\""
